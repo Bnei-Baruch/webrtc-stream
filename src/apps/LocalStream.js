@@ -39,6 +39,7 @@ class LocalStream extends Component {
     videoMute = () => {
         const {video_id, Janus} = this.props;
         const {videoStream, video} = this.state;
+        if (!Janus) return;
         if (!video) {
             let videoStream = new StreamingPlugin();
             Janus.attach(videoStream).then(data => {
@@ -61,6 +62,7 @@ class LocalStream extends Component {
     audioMute = () => {
         const {audio_id, Janus} = this.props;
         let {audioStream, audio} = this.state;
+        if (!Janus) return;
         audio = !audio
         if (audio) {
             let audioStream = new StreamingPlugin();

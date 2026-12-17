@@ -2,7 +2,6 @@ import React, { Component } from 'react';
 //import { Janus } from "../lib/janus";
 import {Segment, Grid} from 'semantic-ui-react';
 import './AdminStreaming.css';
-import {initJanus} from "../shared/tools";
 import LocalStream from "./LocalStream";
 import mqtt from "../shared/mqtt";
 import {JanusMqtt} from "../lib/janus-mqtt";
@@ -27,11 +26,12 @@ class IngestMonitor extends Component {
     };
 
     componentWillUnmount() {
-        this.state.janus.destroy();
+        if(this.state.Janus) this.state.Janus.destroy();
     };
 
     initApp = () => {
         const {user} = this.state;
+        mqtt.setToken(process.env.REACT_APP_MQTT_TOKEN);
         mqtt.init(user, (data) => {
             console.log("[mqtt] init: ", data);
             mqtt.watch();
@@ -45,6 +45,8 @@ class IngestMonitor extends Component {
         Janus.init().then(data => {
             console.log(data)
             this.setState({Janus, user});
+        }).catch(err => {
+            console.error("[janus] init failed: ", err);
         })
     };
 
